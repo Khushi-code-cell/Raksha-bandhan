@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Raksha Bandhan</title>
+    <!-- Social Media Meta Tags for better sharing -->
+    <meta property="og:title" content="A Special Raksha Bandhan Greeting For You!">
+    <meta property="og:description" content="Celebrating the bond of love and protection. Click to see the special card!">
+    <meta property="og:image" content="rakhi.gif"> <!-- Make sure the image is accessible via a URL when hosted -->
+
+    <style>
+        /* Importing stylish Google Fonts */
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@400;600&family=Great+Vibes&display=swap');
+
+        body {
+            margin: 0; padding: 0; font-family: 'Poppins', sans-serif;
+            background: linear-gradient(45deg, #ff9a9e 0%, #fad0c4 99%, #fad0c4 100%);
+            color: #333; text-align: center; overflow-x: hidden;
+        }
+        .container { max-width: 800px; margin: 0 auto; padding: 20px; position: relative; z-index: 2; }
+        
+        /* --- NEW: Ad Container Styling --- */
+        .ad-container {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 15px 0;
+            z-index: 10;
+            position: relative;
+        }
+
+        h1 { font-family: 'Dancing Script', cursive; font-size: 4rem; color: #d13a7c; text-shadow: 2px 2px 4px rgba(0,0,0,0.1); margin-bottom: 0; }
+        p.subheading { font-size: 1.2rem; color: #555; margin-top: 0; margin-bottom: 20px; }
+        
+        #recipient-message {
+            display: none; background-color: rgba(255, 255, 255, 0.6); padding: 15px;
+            border-radius: 15px; margin: 0 auto 20px auto; max-width: 90%;
+            font-size: 1.3rem; color: #b8326a; font-weight: 600;
+        }
+        #recipient-message .sender-name { font-family: 'Great Vibes', cursive; font-size: 2.5rem; color: #d13a7c; }
+
+        .rakhi-image-container {
+            position: relative; width: fit-content; margin: 20px auto; z-index: 2;
+        }
+        .rakhi-image-container::before {
+            content: ''; position: absolute; top: -6px; left: -6px; right: -6px; bottom: -6px;
+            background: linear-gradient(45deg, #ff007f, #ffdb58, #00ff7f, #007fff, #ff007f);
+            background-size: 400%; border-radius: 26px; z-index: 1; filter: blur(8px);
+            animation: glowing-border 20s linear infinite;
+        }
+        @keyframes glowing-border { 0% { background-position: 0 0; } 50% { background-position: 400% 0; } 100% { background-position: 0 0; } }
+        .rakhi-image {
+            max-width: 300px; border-radius: 20px; box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            position: relative; z-index: 2;
+        }
+        
+        .btn {
+            background-color: #d13a7c; color: white; border: none; padding: 12px 25px;
+            font-size: 1rem; font-family: 'Poppins', sans-serif; font-weight: 600;
+            border-radius: 25px; cursor: pointer; transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15); margin: 5px; text-decoration: none; display: inline-block;
+        }
+        .btn:hover { background-color: #b8326a; transform: translateY(-2px); box-shadow: 0 6px 12px rgba(0,0,0,0.2); }
+        
+        .music-player { margin-bottom: 20px; }
+        #music-toggle-btn {
+            width: 50px; height: 50px; border-radius: 50%; font-size: 1.5rem;
+            padding: 0; display: inline-flex; justify-content: center; align-items: center;
+        }
+        
+        #card-generator {
+            background-color: rgba(255, 255, 255, 0.5); padding: 20px;
+            border-radius: 15px; margin-top: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        #card-generator input { padding: 10px; font-size: 1rem; border-radius: 10px; border: 1px solid #ddd; width: 70%; max-width: 300px; margin-bottom: 10px; }
+        
+        footer { margin-top: 15px; font-size: 1.5rem; color: #d13a7c; font-weight: 600; min-height: 50px; }
+        
+        .user-generated-name {
+            font-family: 'Great Vibes', cursive; font-size: 3.8rem; color: #c02a6c;
+            display: block; margin-top: -15px; text-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+        }
+
+        #share-buttons { display: none; justify-content: center; align-items: center; gap: 15px; margin-top: 15px; padding-bottom: 20px; }
+        .share-btn.whatsapp { background-color: #25D366; } .share-btn.whatsapp:hover { background-color: #1DAE54; }
+        .share-btn.facebook { background-color: #1877F2; } .share-btn.facebook:hover { background-color: #125DB0; }
+        canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 3rem; } .rakhi-image { max-width: 80%; }
+            .user-generated-name { font-size: 3rem; }
+            #recipient-message { font-size: 1.1rem; }
+            #recipient-message .sender-name { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="fireworks-canvas"></canvas>
+
+    <!-- === HEADER AD === -->
+    <div class="ad-container">
+        <script type="text/javascript">
+            atOptions = {
+                'key' : 'eea0527b00145bc4afea3945450cde47',
+                'format' : 'iframe',
+                'height' : 50,
+                'width' : 320,
+                'params' : {}
+            };
+        </script>
+        <script type="text/javascript" src="//www.highperformanceformat.com/eea0527b00145bc4afea3945450cde47/invoke.js"></script>
+    </div>
+    <!-- === END HEADER AD === -->
+
+    <div class="container">
+        <div id="recipient-message"></div>
+        <h1>Happy Raksha Bandhan 🌸</h1>
+        <p class="subheading">Celebrating the bond of love and protection</p>
+
+        <div class="rakhi-image-container">
+            <img src="rakhi.gif" alt="Rakhi" class="rakhi-image">
+        </div>
+
+        <div class="music-player">
+            <audio id="rakhi-music" src="rakhi.mp3" loop></audio>
+            <button class="btn" id="music-toggle-btn" onclick="toggleMusic()">🎵</button>
+        </div>
+
+        <div id="card-creator-section">
+            <div id="card-generator">
+                <p><strong>Create a personalized card!</strong></p>
+                <input type="text" id="user-name" placeholder="Enter Your Name Here"> <br>
+                <button class="btn" onclick="generateCard()">Generate Card</button>
+            </div>
+        </div>
+
+        <footer id="card-footer"></footer>
+        <div id="share-buttons">
+            <a href="javascript:void(0);" id="whatsapp-share" class="btn share-btn whatsapp">Share on WhatsApp</a>
+            <a href="javascript:void(0);" id="facebook-share" class="btn share-btn facebook">Share on Facebook</a>
+        </div>
+    </div>
+
+    <!-- === FOOTER AD === -->
+    <div class="ad-container">
+        <script type="text/javascript">
+            atOptions = {
+                'key' : 'eea0527b00145bc4afea3945450cde47',
+                'format' : 'iframe',
+                'height' : 50,
+                'width' : 320,
+                'params' : {}
+            };
+        </script>
+        <script type="text/javascript" src="//www.highperformanceformat.com/eea0527b00145bc4afea3945450cde47/invoke.js"></script>
+    </div>
+    <!-- === END FOOTER AD === -->
+
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <script>
+        // --- Global Variables ---
+        const music = document.getElementById('rakhi-music');
+        const musicBtn = document.getElementById('music-toggle-btn');
+        let isPlaying = false;
+        // Store the original HTML for the card creator to easily reset it
+        const cardCreatorHTML = document.getElementById('card-creator-section').innerHTML;
+
+        // --- Core Functions ---
+        window.onload = function() {
+            setupPage();
+            // Start animations
+            confetti({ particleCount: 150, spread: 90, origin: { y: 0.6 } });
+            animate(); // This starts the fireworks animation
+        };
+
+        function setupPage() {
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.has('from')) {
+                // This is a shared link (Recipient's View)
+                const senderName = urlParams.get('from');
+                
+                // Show the "sender has sent you" message
+                const recipientMsgDiv = document.getElementById('recipient-message');
+                recipientMsgDiv.innerHTML = `<span class="sender-name">${senderName}</span> has sent you a special Rakhi card!`;
+                recipientMsgDiv.style.display = 'block';
+
+                // Update footer with sender's name
+                document.getElementById('card-footer').innerHTML = `Happy Rakshabandhan from <span class="user-generated-name">${senderName}</span> 💖`;
+
+                // Replace the generator form with a "Create Your Own Card" button
+                const creatorSection = document.getElementById('card-creator-section');
+                creatorSection.innerHTML = `<a href="${window.location.pathname}" class="btn">Create Your Own Card</a>`;
+                creatorSection.style.display = 'block';
+
+                // Show share buttons for resharing
+                document.getElementById('share-buttons').style.display = 'flex';
+                updateShareLinks(senderName);
+
+            } else {
+                // This is a new session (Creator's View)
+                
+                // Restore the original card generator form
+                const creatorSection = document.getElementById('card-creator-section');
+                creatorSection.innerHTML = cardCreatorHTML;
+                creatorSection.style.display = 'block';
+
+                // Show the default footer message
+                document.getElementById('card-footer').innerHTML = '<p>Happy Rakshabandhan from Khushi 💖</p>';
+                
+                // Hide unnecessary elements
+                document.getElementById('recipient-message').style.display = 'none';
+                document.getElementById('share-buttons').style.display = 'none';
+            }
+        }
+
+        function generateCard() {
+            const nameInput = document.getElementById('user-name');
+            const name = nameInput.value.trim();
+            if (name === '') {
+                alert('Please enter your name!');
+                return;
+            }
+            
+            // Update footer with the new user's name
+            document.getElementById('card-footer').innerHTML = `Happy Rakshabandhan from <span class="user-generated-name">${name}</span> 💖`;
+            
+            // Hide the generator form section
+            document.getElementById('card-creator-section').style.display = 'none';
+            
+            // Show the share buttons
+            document.getElementById('share-buttons').style.display = 'flex';
+            updateShareLinks(name);
+        }
+
+        function updateShareLinks(name) {
+            const baseUrl = window.location.href.split('?')[0];
+            const shareUrl = `${baseUrl}?from=${encodeURIComponent(name)}`;
+            const message = encodeURIComponent(`*${name}* has sent you a special Raksha Bandhan card! 💖\n\nClick the link to enjoy the festive surprise:\n${shareUrl}`);
+            document.getElementById('whatsapp-share').href = `https://api.whatsapp.com/send?text=${message}`;
+            document.getElementById('facebook-share').href = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}`;
+        }
+
+        function toggleMusic() {
+            if (isPlaying) {
+                music.pause();
+                musicBtn.innerHTML = '🎵';
+            } else {
+                music.play().catch(error => console.log("Music play was prevented.")); // Added catch for browser policy
+                musicBtn.innerHTML = '🔇';
+            }
+            isPlaying = !isPlaying;
+        }
+
+        // --- Animation Code (Unchanged) ---
+        const canvas = document.getElementById('fireworks-canvas'); 
+        const ctx = canvas.getContext('2d'); 
+        canvas.width = window.innerWidth; 
+        canvas.height = window.innerHeight;
+        const fireworks = []; 
+        const particles = [];
+        
+        class Firework { 
+            constructor() { this.x = Math.random() * canvas.width; this.y = canvas.height; this.sx = Math.random() * 3 - 1.5; this.sy = Math.random() * -3 - 3; this.size = Math.random() * 2 + 1; this.color = `hsl(${Math.random() * 360}, 100%, 50%)`; } 
+            update() { this.x += this.sx; this.y += this.sy; this.sy += 0.02; if (this.sy >= 0) { for (let i = 0; i < 30; i++) { particles.push(new Particle(this.x, this.y, this.color)); } fireworks.splice(fireworks.indexOf(this), 1); } } 
+            draw() { ctx.fillStyle = this.color; ctx.beginPath(); ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2); ctx.fill(); } 
+        }
+        
+        class Particle { 
+            constructor(x, y, color) { this.x = x; this.y = y; this.sx = Math.random() * 4 - 2; this.sy = Math.random() * 4 - 2; this.size = Math.random() * 2 + 1; this.color = color; this.life = 100; } 
+            update() { this.x += this.sx; this.y += this.sy; this.life -= 1; } 
+            draw() { ctx.globalAlpha = this.life / 100; ctx.fillStyle = this.color; ctx.beginPath(); ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2); ctx.fill(); ctx.globalAlpha = 1; } 
+        }
+        
+        function animate() { 
+            ctx.fillStyle = 'rgba(255, 154, 158,.05)'; 
+            ctx.fillRect(0, 0, canvas.width, canvas.height); 
+            if (Math.random() < 0.05) { fireworks.push(new Firework()); } 
+            fireworks.forEach(firework => { firework.update(); firework.draw(); }); 
+            particles.forEach((particle, index) => { if (particle.life > 0) { particle.update(); particle.draw(); } else { particles.splice(index, 1); } }); 
+            requestAnimationFrame(animate); 
+        }
+        
+        window.addEventListener('resize', () => { 
+            canvas.width = window.innerWidth; 
+            canvas.height = window.innerHeight; 
+        });
+    </script>
+</body>
+</html>
